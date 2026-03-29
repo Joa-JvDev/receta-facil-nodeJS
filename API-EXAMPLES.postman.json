@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "RecetaFácil API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Recetas",
+      "item": [
+        {
+          "name": "Obtener todas las recetas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/recetas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener receta por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/recetas/RECIPE_ID",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas", "RECIPE_ID"]
+            }
+          }
+        },
+        {
+          "name": "Obtener recetas por dificultad",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/recetas/dificultad/Fácil",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas", "dificultad", "Fácil"]
+            }
+          }
+        },
+        {
+          "name": "Buscar recetas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/recetas/buscar?q=pollo",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas", "buscar"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "pollo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear nueva receta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer JWT_TOKEN_HERE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/recetas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Tacos de pollo\",\n  \"descripcion\": \"Receta fácil y rápida con pollo a la plancha y especias\",\n  \"imageUrl\": \"https://url-publica-de-la-imagen.com/foto.jpg\",\n  \"tiempo\": \"30 min\",\n  \"dificultad\": \"Fácil\",\n  \"ingredientes\": [\"pollo\", \"tortillas\", \"cilantro\"],\n  \"pasos\": [\"Cocina el pollo\", \"Prepara las tortillas\", \"Sirve\"],\n  \"porciones\": \"4\",\n  \"calorias\": 250\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar receta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer JWT_TOKEN_HERE"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/recetas/RECIPE_ID",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas", "RECIPE_ID"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Tacos de pollo (Actualizado)\",\n  \"tiempo\": \"25 min\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar receta",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer JWT_TOKEN_HERE"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/recetas/RECIPE_ID",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "recetas", "RECIPE_ID"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Verificar token de Firebase",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/verify",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "verify"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idToken\": \"FIREBASE_ID_TOKEN_HERE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login con Google",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/google",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "google"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"googleToken\": \"GOOGLE_ID_TOKEN_HERE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login con Facebook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/auth/facebook",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "facebook"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facebookToken\": \"FACEBOOK_ID_TOKEN_HERE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:3000/api/auth/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

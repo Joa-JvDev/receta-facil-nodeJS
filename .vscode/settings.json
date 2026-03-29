@@ -1,0 +1,21 @@
+{
+  "python.linting.enabled": false,
+  "editor.formatOnSave": true,
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    ".git": true
+  },
+  "files.exclude": {
+    "**/node_modules": true,
+    ".env": true,
+    ".env.local": true
+  }
+}
